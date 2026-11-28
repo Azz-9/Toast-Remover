@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,10 +20,10 @@ public abstract class ToastManagerMixin {
 			method = "lambda$update$1",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/components/toasts/Toast;getSoundEvent()Lnet/minecraft/sounds/SoundEvent;"
+					target = "Lnet/minecraft/client/gui/components/toasts/Toast;getSoundEvent()Lnet/minecraft/core/Holder;"
 			)
 	)
-	private SoundEvent getToastSound(Toast toast, Operation<SoundEvent> original) {
+	private Holder<SoundEvent> getToastSound(Toast toast, Operation<Holder<SoundEvent>> original) {
 		if (!CommonClass.shouldPlayCustomSound(toast)) {
 			return null;
 		}
